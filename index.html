@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한율대학교 | 경영학과 과대표 강시온 프로필 &amp; 캠퍼스 포털</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              'Inter',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              'Apple SD Gothic Neo',
+              'Noto Sans KR',
+              'Malgun Gothic',
+              'sans-serif'
+            ]
+          },
+          colors: {
+            navy: {
+              deep: '#0A172B',
+              primary: '#15325B',
+              hover: '#1E4378'
+            },
+            gold: {
+              accent: '#B48A3C',
+              soft: '#FBF6EC',
+              text: '#7D5B18'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: #F4F6F9;
+      color: #161B22;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .hero-bg-0 {
+      background: linear-gradient(120deg, #0B192E 0%, #15325B 58%, #23497E 100%);
+    }
+    .hero-bg-1 {
+      background: linear-gradient(120deg, #102038 0%, #1B3F72 58%, #2C5A96 100%);
+    }
+    .hero-bg-2 {
+      background: linear-gradient(120deg, #0D1829 0%, #17355E 58%, #5A4624 125%);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.25s ease-out both;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. 최상단 유틸리티 바 ==================== -->
+  <div class="bg-[#0A172B] text-[#C8D2E0] text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <span class="font-semibold text-[#E5C17B] shrink-0">인간과 세상의 조화로운 탐구</span>
+        <span class="text-white/25 shrink-0">|</span>
+        <button type="button" onclick="navigateTo('academics', 'section-calendar')" class="hover:text-white transition shrink-0">학사일정</button>
+        <span class="text-white/25 shrink-0">·</span>
+        <button type="button" onclick="navigateTo('academics', 'section-campus')" class="hover:text-white transition shrink-0">캠퍼스 안내</button>
+        <span class="text-white/25 shrink-0">·</span>
+        <button type="button" onclick="navigateTo('profile', 'section-sion-profile')" class="hover:text-white transition shrink-0">과대표 프로필</button>
+        <span class="text-white/25 shrink-0">·</span>
+        <button type="button" onclick="openInquiryModal('과대표에게 메시지 남기기 / 학사 문의')" class="hover:text-white transition shrink-0">상담·문의</button>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="toggleSecretRecords()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-[#F3D999] transition"
+        >
+          <span id="top-secret-dot" class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+          <span id="top-secret-label">비밀 관찰 기록 OFF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 고정 헤더 & 내비게이션 ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E2E7EE]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- 대학 로고 -->
+      <button type="button" onclick="navigateTo('all', 'top')" class="flex items-center gap-2.5 shrink-0 text-left group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#15325B] text-[#E5C17B] flex items-center justify-center font-extrabold text-base sm:text-lg group-hover:bg-[#1E4378] transition">
+          율
+        </div>
+        <div class="leading-tight">
+          <div class="text-[16px] sm:text-[18px] font-extrabold tracking-tight text-[#15325B]">한율대학교</div>
+          <div class="text-[10px] font-semibold tracking-[0.14em] text-[#6B7686] uppercase">HANYUL UNIVERSITY</div>
+        </div>
+      </button>
+
+      <!-- 데스크톱 섹션 내비게이션 -->
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-bold" aria-label="주요 섹션 이동">
+        <button type="button" data-nav-key="all" onclick="navigateTo('all', 'top')" class="nav-pill px-3.5 py-2 rounded-xl bg-[#15325B] text-white transition">홈</button>
+        <button type="button" data-nav-key="profile" onclick="navigateTo('profile', 'section-sion-profile')" class="nav-pill px-3.5 py-2 rounded-xl text-[#2A3341] hover:bg-[#F4F6F9] transition">강시온 프로필</button>
+        <button type="button" data-nav-key="about" onclick="navigateTo('about', 'section-notices')" class="nav-pill px-3.5 py-2 rounded-xl text-[#2A3341] hover:bg-[#F4F6F9] transition">학교·공지</button>
+        <button type="button" data-nav-key="academics" onclick="navigateTo('academics', 'section-calendar')" class="nav-pill px-3.5 py-2 rounded-xl text-[#2A3341] hover:bg-[#F4F6F9] transition">학사·캠퍼스</button>
+      </nav>
+
+      <!-- 우측 액션 버튼들 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openSearchModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F4F6F9] hover:bg-[#E8EEF5] text-[#2A3341] text-xs font-bold transition"
+        >
+          <svg class="w-4 h-4 text-[#15325B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="11" cy="11" r="7.5" />
+            <line x1="20.5" y1="20.5" x2="16.35" y2="16.35" />
+          </svg>
+          <span class="hidden sm:inline">검색</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleSecretRecords()"
+          class="px-2.5 py-2 rounded-xl bg-[#FBF6EC] border border-[#B48A3C]/50 hover:bg-[#F5EBD4] text-[#7D5B18] text-xs font-extrabold transition"
+        >
+          <span id="header-secret-text">비밀 기록 OFF</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-xl text-[#161B22] hover:bg-gray-100 transition"
+          aria-label="메뉴 열기"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 메뉴 패널 -->
+    <div id="mobile-menu-panel" class="hidden md:hidden bg-white border-t border-[#E2E7EE] px-4 py-3 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <button type="button" onclick="navigateTo('all', 'top'); closeMobileMenu();" class="py-2.5 px-3 rounded-xl bg-[#15325B] text-white">홈 (전체)</button>
+        <button type="button" onclick="navigateTo('profile', 'section-sion-profile'); closeMobileMenu();" class="py-2.5 px-3 rounded-xl bg-[#FBF6EC] text-[#7D5B18] border border-[#B48A3C]/40">강시온 프로필</button>
+        <button type="button" onclick="navigateTo('about', 'section-notices'); closeMobileMenu();" class="py-2.5 px-3 rounded-xl bg-[#F4F6F9] text-[#2A3341]">학교·공지</button>
+        <button type="button" onclick="navigateTo('academics', 'section-calendar'); closeMobileMenu();" class="py-2.5 px-3 rounded-xl bg-[#F4F6F9] text-[#2A3341]">학사·캠퍼스</button>
+      </div>
+      <button
+        type="button"
+        onclick="closeMobileMenu(); openInquiryModal('과대표에게 메시지 남기기 / 학사 문의');"
+        class="w-full py-2.5 px-3 rounded-xl bg-[#15325B]/10 text-[#15325B] text-xs font-extrabold text-center"
+      >
+        과대표에게 메시지 남기기 / 학사 문의
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 3. 히어로 영역 ==================== -->
+  <section id="top" class="text-white">
+    <div id="hero-banner" class="hero-bg-0 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#F3D999]">
+            <span id="hero-tag">한율대학교 · 경영학과 과대표 스포트라이트</span>
+          </div>
+
+          <h1 id="hero-headline" class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold leading-[1.24] tracking-tight">
+            다정하지만 선이 분명한 과대,<br />
+            강시온과 함께하는 한율대학교
+          </h1>
+
+          <p id="hero-summary" class="text-sm sm:text-[15px] text-[#DCE5F2] leading-relaxed max-w-2xl">
+            한율대학교 공식 캠퍼스 포털과 경영학과 4학년 과대표 강시온의 프로필을 함께 담았습니다. 학사 안내와 캠퍼스 소식, 그리고 과대표의 다정한 면모와 은밀한 관찰 기록을 살펴보세요.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onclick="navigateTo('profile', 'section-sion-profile')"
+              class="px-5 py-2.5 sm:py-3 rounded-xl bg-[#B48A3C] hover:bg-[#C79B49] text-white text-xs sm:text-sm font-extrabold transition shadow-sm"
+            >
+              강시온 프로필 보기
+            </button>
+            <button
+              type="button"
+              onclick="openInquiryModal('과대표에게 메시지 남기기 / 학사 문의')"
+              class="px-5 py-2.5 sm:py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold transition"
+            >
+              메시지·문의 남기기
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-2">
+            <button type="button" onclick="prevHero()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center transition" aria-label="이전 슬라이드">&lt;</button>
+            <div id="hero-indicators" class="flex items-center gap-1.5">
+              <button type="button" onclick="setHero(0)" class="w-6 h-1.5 rounded-full bg-[#E5C17B] transition-all" aria-label="슬라이드 1"></button>
+              <button type="button" onclick="setHero(1)" class="w-2 h-1.5 rounded-full bg-white/35 transition-all" aria-label="슬라이드 2"></button>
+              <button type="button" onclick="setHero(2)" class="w-2 h-1.5 rounded-full bg-white/35 transition-all" aria-label="슬라이드 3"></button>
+            </div>
+            <button type="button" onclick="nextHero()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-center transition" aria-label="다음 슬라이드">&gt;</button>
+          </div>
+        </div>
+
+        <!-- 우측 요약 카드 -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+              <div>
+                <p class="text-[11px] font-bold tracking-wider text-[#E5C17B] uppercase">REPRESENTATIVE SUMMARY</p>
+                <p class="text-base font-extrabold text-white mt-0.5">강시온 · 경영학과 4학년 과대표</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#B48A3C]/30 text-[#F8E4B6] shrink-0">187cm · 23세(외관)</span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-[#E5EEF8] leading-relaxed">
+              주변 사람들의 이름과 사소한 디테일까지 기억해 두는 다정한 과대표. 겉으로는 누구에게나 친근하고 능청스럽지만, 마음을 쉽게 내어주지 않는 철벽과 차분한 관찰자의 시선을 지니고 있습니다.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-[#0A172B]/60 rounded-xl p-3 border border-white/10">
+                <p class="text-[#B5C4D8] text-[11px]">소속</p>
+                <p class="font-bold text-white mt-0.5">한율대학교 경영학과</p>
+              </div>
+              <div class="bg-[#0A172B]/60 rounded-xl p-3 border border-white/10">
+                <p class="text-[#B5C4D8] text-[11px]">성격 및 역할</p>
+                <p class="font-bold text-[#F3D999] mt-0.5">다정 · 능청 · 관찰자</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 섹션 필터 바 ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 relative z-10">
+    <div class="bg-white border border-[#E2E7EE] rounded-2xl shadow-xs p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-filter-key="all" onclick="navigateTo('all')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#15325B] text-white transition shrink-0">전체 보기</button>
+        <button type="button" data-filter-key="profile" onclick="navigateTo('profile')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4F6F9] text-[#2A3341] hover:bg-[#E8EEF5] transition shrink-0">강시온 프로필</button>
+        <button type="button" data-filter-key="about" onclick="navigateTo('about')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4F6F9] text-[#2A3341] hover:bg-[#E8EEF5] transition shrink-0">학교·공지</button>
+        <button type="button" data-filter-key="academics" onclick="navigateTo('academics')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4F6F9] text-[#2A3341] hover:bg-[#E8EEF5] transition shrink-0">학사·캠퍼스</button>
+      </div>
+
+      <span id="view-status-text" class="text-xs font-medium text-[#5C6675]">현재: 한율대학교 &amp; 강시온 프로필 전체 보기</span>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 강시온 프로필 & 소개글 스포트라이트 ==================== -->
+  <main class="flex-1">
+    <section id="section-sion-profile" data-section-group="profile" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-8 fade-up">
+      <div class="bg-white border border-[#DCE3EC] rounded-3xl overflow-hidden shadow-2xs">
+        <!-- 상단 프로필 헤더 -->
+        <div class="bg-[#15325B] text-white px-5 py-6 sm:px-8 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-[#E5C17B]/60 text-[#F7E2B2] flex items-center justify-center text-2xl font-extrabold shrink-0">
+              강
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#B48A3C] text-white">경영학과 4학년 과대표</span>
+                <span class="text-xs text-[#DCE5F2] font-medium">한율대학교 · 187cm · 외관 23세</span>
+              </div>
+              <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight mt-1">
+                강시온 <span class="text-sm sm:text-base font-medium text-[#CBD8EA]">KANG SI-ON</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="toggleSecretRecords()"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[#E5C17B]/50 text-xs font-extrabold text-[#F7E2B2] transition"
+            >
+              <span id="card-secret-btn-label">비밀 관찰 기록 열기</span>
+            </button>
+            <button
+              type="button"
+              onclick="openInquiryModal('강시온 과대표에게 메시지 남기기')"
+              class="px-4 py-2.5 rounded-xl bg-[#B48A3C] hover:bg-[#C79B49] text-white text-xs font-extrabold transition"
+            >
+              메시지 보내기
+            </button>
+          </div>
+        </div>
+
+        <!-- 프로필 본문 -->
+        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 좌측: 프로필 스펙 + 인터랙티브 소개말 스위처 -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-[#F8FAFC] border border-[#E6EBF2] rounded-2xl p-4 sm:p-5 space-y-2.5 text-xs sm:text-[13px]">
+              <h3 class="text-sm font-extrabold text-[#15325B] pb-2 border-b border-[#E6EBF2]">프로필 기본 정보</h3>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#6B7686]">소속 학과</span>
+                <span class="font-bold text-[#161B22]">한율대학교 경영학과 4학년</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#6B7686]">직책</span>
+                <span class="font-bold text-[#15325B]">경영학과 과대표</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#6B7686]">외관 나이 / 키</span>
+                <span class="font-bold text-[#161B22]">23세 / 187cm</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#6B7686]">성격</span>
+                <span class="font-bold text-[#161B22]">다정 · 능청 · 철벽 · 관찰자</span>
+              </div>
+              <div id="secret-spec-box" class="hidden pt-2 mt-1 border-t border-dashed border-[#B48A3C]/60">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[#7D5B18] font-bold">실제 정체 / 임무</span>
+                  <span class="font-extrabold text-[#7D5B18]">847세 상급 천사 · 인간계 조사</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 인터랙티브 소개말 스위처 -->
+            <div class="bg-[#FBF6EC] border border-[#E5C17B]/60 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-[#7D5B18]">인사말 · 기록 보기</span>
+                <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E5C17B]/30 text-[11px] font-bold">
+                  <button type="button" data-note-tab="greeting" onclick="switchNoteTab('greeting')" class="note-pill px-2.5 py-1 rounded-lg bg-[#15325B] text-white transition">과대표 인사말</button>
+                  <button type="button" data-note-tab="journal" onclick="switchNoteTab('journal')" class="note-pill px-2.5 py-1 rounded-lg text-[#5C6675] hover:text-[#15325B] transition">인간계 관찰 일지</button>
+                  <button type="button" data-note-tab="secret" onclick="switchNoteTab('secret')" class="note-pill px-2.5 py-1 rounded-lg text-[#5C6675] hover:text-[#15325B] transition">비밀 기록</button>
+                </div>
+              </div>
+
+              <p id="note-body-text" class="text-xs sm:text-[13.5px] text-[#2A3341] leading-relaxed font-medium">
+                "안녕하세요, 한율대학교 경영학과 4학년 과대표 강시온입니다. 학교생활하면서 궁금한 점이나 어려운 일이 생기면 편하게 말 걸어요. 이름이나 특징은 꽤 잘 기억하는 편이거든요."
+              </p>
+              <p id="note-caption-text" class="text-[11px] font-bold text-[#7D5B18]">
+                · 캠퍼스 학우들에게 건네는 다정하고 능청스러운 과대표의 인사말
+              </p>
+            </div>
+          </div>
+
+          <!-- 우측: 자연스러운 홈페이지형 과대표 소개글 & 인간계 조사 임무 배경 -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="space-y-3 text-sm text-[#2A3341] leading-relaxed">
+              <h3 class="text-lg font-extrabold text-[#15325B]">경영학과 과대표 소개</h3>
+              <p>
+                한율대학교 경영학과 4학년 과대표 <strong>강시온</strong>은 187cm의 훤칠한 체구와 부드러운 미소로 학과 내 여러 일정을 조율하고 학우들을 세심하게 챙기는 인물입니다. 상대의 이름과 사소한 습관까지 기억해 두었다가 자연스럽게 말을 건네는 다정함 덕분에 캠퍼스 안에서 높은 호감과 인기를 얻고 있습니다.
+              </p>
+              <p>
+                누구에게나 친근하고 능청스럽게 대화를 이어가지만, 개인적인 영역이나 깊은 속내 앞에서는 여유로운 웃음으로 선을 긋는 은근한 철벽 성향도 지니고 있습니다. 겉으로는 밝고 믿음직한 선배이자 과대표이지만, 한 걸음 떨어진 자리에서 사람들의 태도와 관계의 결을 조용히 살피는 차분한 관찰자적 면모가 공존합니다.
+              </p>
+            </div>
+
+            <div class="bg-[#F8FAFC] border border-[#E2E7EE] rounded-2xl p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-extrabold text-[#15325B]">인간계 조사 임무 &amp; 캠퍼스 생활</h4>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FBF6EC] text-[#7D5B18] border border-[#E5C17B]/50">
+                  임무 첫날 기록
+                </span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#3C4656] leading-relaxed">
+                인간의 탐욕과 악의, 반복되는 갈등을 살피며 인간계가 천계의 보호를 계속 받을 가치가 있는지 판단하기 위해 한율대학교에 잠입한 첫날. 시온은 낯선 캠퍼스의 활기와 사람들의 표정을 하나씩 눈에 담으며 이 세계의 온도와 균형을 차분히 가늠하고 있습니다.
+              </p>
+
+              <!-- 토글로 열리는 상급 천사 비밀 기록 -->
+              <div id="secret-angel-panel" class="hidden mt-3 pt-3.5 border-t border-dashed border-[#B48A3C]/70 bg-[#0A172B] text-[#E6EEF8] rounded-xl p-4 space-y-1.5">
+                <p class="text-[11px] font-extrabold text-[#F3D999]">✦ 비밀 관찰 기록 · 847세 상급 천사 강시온</p>
+                <p class="text-xs text-[#D5E1F0] leading-relaxed">
+                  847년의 세월을 지닌 상급 천사에게 인간계의 일상은 낯설고도 흥미로운 관찰 대상입니다. 본관 옥상처럼 바람이 트인 자리에서 억눌러 둔 힘을 가다듬기도 하지만, 인간들이 만들어 내는 사소한 온기와 예상치 못한 만남 앞에서 시온의 마음에도 잔잔한 파문이 일기 시작합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 한율대학교 소개 & 공지사항 ==================== -->
+    <section id="section-notices" data-section-group="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-extrabold tracking-wider text-[#B48A3C] uppercase">HANYUL UNIVERSITY &amp; NOTICES</p>
+          <h2 class="text-2xl sm:text-[26px] font-extrabold text-[#15325B] tracking-tight mt-0.5">한율대학교 소개 및 공지사항</h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-cat="all" onclick="filterNoticeList('all')" class="notice-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#15325B] text-white transition shrink-0">전체</button>
+          <button type="button" data-cat="academic" onclick="filterNoticeList('academic')" class="notice-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E7EE] text-[#4B5565] hover:bg-gray-50 transition shrink-0">학사·장학</button>
+          <button type="button" data-cat="business" onclick="filterNoticeList('business')" class="notice-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E7EE] text-[#4B5565] hover:bg-gray-50 transition shrink-0">경영학과</button>
+          <button type="button" data-cat="campus" onclick="filterNoticeList('campus')" class="notice-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E7EE] text-[#4B5565] hover:bg-gray-50 transition shrink-0">캠퍼스·옥상</button>
+        </div>
+      </div>
+
+      <div id="notices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS로 렌더링 -->
+      </div>
+    </section>
+
+    <!-- ==================== 7. 학사일정 & 캠퍼스(본관 옥상 안내 포함) ==================== -->
+    <section id="section-calendar" data-section-group="academics" class="bg-white border-t border-[#E2E7EE] py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 학사일정 -->
+        <div class="lg:col-span-5 bg-[#F8FAFC] border border-[#E2E7EE] rounded-2xl p-5 sm:p-6">
+          <p class="text-xs font-extrabold tracking-wider text-[#B48A3C] uppercase">ACADEMIC SCHEDULE</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#15325B] mt-0.5 mb-4">주요 학사일정</h2>
+
+          <div class="divide-y divide-[#E6EBF2] text-xs sm:text-sm">
+            <div class="py-3 flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#15325B]">2026. 12. 07(월) ~ 12. 11(금)</span>
+                <p class="font-bold text-[#161B22] mt-0.5">2학기 보강주간</p>
+                <p class="text-xs text-[#6B7686]">전공·교양 보강 및 과제 발표 일정</p>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FDF3F3] text-[#A62626] shrink-0">진행 중</span>
+            </div>
+
+            <div class="py-3 flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#15325B]">2026. 12. 14(월) ~ 12. 18(금)</span>
+                <p class="font-bold text-[#161B22] mt-0.5">2026-2학기 기말시험</p>
+                <p class="text-xs text-[#6B7686]">강의동별 시험 시간표 및 고사장 안내</p>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-[#DCE3EC] text-[#4B5565] shrink-0">예정</span>
+            </div>
+
+            <div class="py-3 flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#15325B]">2026. 12. 21(월) ~ 2027. 02. 26(금)</span>
+                <p class="font-bold text-[#161B22] mt-0.5">동계방학 및 계절학기</p>
+                <p class="text-xs text-[#6B7686]">계절수업 신청 및 캠퍼스 시설 정비</p>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-[#DCE3EC] text-[#4B5565] shrink-0">예정</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 캠퍼스 시설 & 본관 옥상 안전 안내 -->
+        <div id="section-campus" class="lg:col-span-7 bg-white border border-[#E2E7EE] rounded-2xl p-5 sm:p-6">
+          <p class="text-xs font-extrabold tracking-wider text-[#B48A3C] uppercase">CAMPUS FACILITIES</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#15325B] mt-0.5 mb-4">한율대학교 캠퍼스 안내</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E7EE]">
+              <p class="font-extrabold text-[#15325B]">본관</p>
+              <p class="text-xs text-[#5C6675] mt-1 leading-relaxed">
+                한율대학교 행정과 주요 교무 창구가 자리한 상징적 건물입니다.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E7EE]">
+              <p class="font-extrabold text-[#15325B]">경영관</p>
+              <p class="text-xs text-[#5C6675] mt-1 leading-relaxed">
+                경영학과 전공 강의실과 4학년 과대표 강시온의 주요 학과 활동 공간입니다.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E7EE]">
+              <p class="font-extrabold text-[#15325B]">중앙도서관</p>
+              <p class="text-xs text-[#5C6675] mt-1 leading-relaxed">
+                열람실과 학술 자료실, 시험 기간 연장 학습 공간을 제공합니다.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#FBF6EC] border border-[#E5C17B]/70">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-extrabold text-[#7D5B18]">본관 옥상 안전 안내</p>
+                <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-white text-[#7D5B18]">안전 유의</span>
+              </div>
+              <p class="text-xs text-[#5A4620] mt-1 leading-relaxed">
+                강풍 및 낙상 예방을 위해 본관 옥상 출입 시 안전 수칙을 준수해 주시기 바랍니다.
+              </p>
+              <p class="secret-note-line hidden text-[11.5px] text-[#7D5B18] font-bold mt-2 pt-2 border-t border-[#B48A3C]/30">
+                ✦ [비밀 기록] 시온이 인적이 드문 본관 옥상에서 바람을 맞으며 조용히 숨을 고르던 장소입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. 푸터 ==================== -->
+  <footer class="bg-[#0A172B] text-[#B8C4D4] border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-extrabold text-white text-sm">한율대학교 (HANYUL UNIVERSITY)</p>
+        <p class="text-[#8E9BAE] mt-1">서울특별시 한율로 120 · 학사·과대표 안내 포털</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="navigateTo('profile', 'section-sion-profile')" class="hover:text-white transition">강시온 프로필</button>
+        <span class="text-white/25">|</span>
+        <button type="button" onclick="openInquiryModal('과대표에게 메시지 남기기 / 학사 문의')" class="text-[#E5C17B] font-bold hover:underline">문의·메시지</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 모달 1: 공지사항 상세 모달 ==================== -->
+  <div id="modal-notice-detail" class="hidden fixed inset-0 z-50 bg-black/50 p-4 flex items-center justify-center" onclick="closeNoticeModal()">
+    <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-white rounded-2xl border border-[#E2E7EE] shadow-xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#15325B] text-white flex items-center justify-between gap-3">
+        <div>
+          <span id="detail-notice-cat" class="text-[11px] font-bold text-[#F3D999]">학사·장학</span>
+          <h3 id="detail-notice-title" class="text-base sm:text-lg font-extrabold mt-0.5">공지 제목</h3>
+        </div>
+        <button type="button" onclick="closeNoticeModal()" class="text-white/80 hover:text-white text-lg font-bold px-2" aria-label="닫기">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm text-[#2A3341] leading-relaxed max-h-[70vh] overflow-y-auto">
+        <p id="detail-notice-date" class="text-xs font-semibold text-[#6B7686]">작성일: 2026. 12. 10</p>
+        <p id="detail-notice-body" class="whitespace-pre-line"></p>
+        <div id="detail-notice-secret" class="hidden p-3.5 rounded-xl bg-[#FBF6EC] border border-[#E5C17B]/60 text-xs text-[#7D5B18] font-semibold"></div>
+      </div>
+      <div class="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E7EE] flex justify-end">
+        <button type="button" onclick="closeNoticeModal()" class="px-4 py-2 rounded-xl bg-[#15325B] text-white text-xs font-bold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 2: 검색 모달 ==================== -->
+  <div id="modal-search" class="hidden fixed inset-0 z-50 bg-black/50 p-4 flex items-start justify-center pt-12" onclick="closeSearchModal()">
+    <div onclick="event.stopPropagation()" class="w-full max-w-xl bg-white rounded-2xl border border-[#E2E7EE] shadow-xl overflow-hidden">
+      <div class="p-4 border-b border-[#E2E7EE] flex items-center gap-2">
+        <input
+          type="text"
+          id="site-search-input"
+          oninput="performSiteSearch(this.value)"
+          placeholder="공지, 강시온, 경영학과, 옥상, 일정 검색..."
+          class="flex-1 bg-[#F4F6F9] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#15325B]"
+        />
+        <button type="button" onclick="closeSearchModal()" class="px-3 py-2 text-xs font-bold text-[#5C6675] hover:text-[#161B22]">닫기</button>
+      </div>
+      <div id="site-search-results" class="p-4 max-h-80 overflow-y-auto divide-y divide-[#EEF2F6] text-xs">
+        <p class="text-[#7A8699] text-center py-6">검색어를 입력해 한율대학교 공지 및 프로필 정보를 찾아보세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 3: 과대표 메시지 & 학사 문의 모달 ==================== -->
+  <div id="modal-inquiry" class="hidden fixed inset-0 z-50 bg-black/50 p-4 flex items-center justify-center" onclick="closeInquiryModal()">
+    <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-white rounded-2xl border border-[#E2E7EE] shadow-xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#15325B] text-white flex items-center justify-between gap-3">
+        <h3 id="inquiry-modal-heading" class="text-base font-extrabold">과대표에게 메시지 남기기 / 학사 문의</h3>
+        <button type="button" onclick="closeInquiryModal()" class="text-white/80 hover:text-white text-lg font-bold px-2" aria-label="닫기">✕</button>
+      </div>
+
+      <form onsubmit="handleInquirySubmit(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-bold text-[#2A3341] mb-1">문의 유형</label>
+          <select id="inquiry-type-select" class="w-full border border-[#DCE3EC] rounded-xl px-3 py-2 bg-[#F8FAFC] font-semibold text-[#161B22]">
+            <option value="경영학과 4학년 과대표 강시온 메시지">경영학과 4학년 과대표 강시온 메시지</option>
+            <option value="학사·수강 및 일정 문의">학사·수강 및 일정 문의</option>
+            <option value="캠퍼스 시설 및 옥상 안전 문의">캠퍼스 시설 및 옥상 안전 문의</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#2A3341] mb-1">작성자 (선택)</label>
+          <input type="text" id="inquiry-name-input" placeholder="예: 한율대 학우" class="w-full border border-[#DCE3EC] rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#15325B]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#2A3341] mb-1">내용</label>
+          <textarea
+            id="inquiry-content-input"
+            rows="4"
+            placeholder="강시온 과대표에게 전할 말이나 학사 문의를 적어주세요."
+            class="w-full border border-[#DCE3EC] rounded-xl px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-[#15325B]"
+          ></textarea>
+        </div>
+
+        <p id="inquiry-error-text" class="hidden text-xs font-bold text-[#A62626]">메시지 내용을 입력해 주세요.</p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeInquiryModal()" class="px-4 py-2 rounded-xl bg-[#F4F6F9] text-[#2A3341] text-xs font-bold">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#15325B] hover:bg-[#1E4378] text-white text-xs font-bold">보내기</button>
+        </div>
+
+        <div id="inquiry-reply-preview" class="hidden mt-3 p-3.5 rounded-xl bg-[#FBF6EC] border border-[#E5C17B]/70 text-xs text-[#2A3341] leading-relaxed"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== 데이터 정의 ==================== */
+    const HERO_SLIDES = [
+      {
+        bgClass: 'hero-bg-0',
+        tag: '한율대학교 · 경영학과 과대표 스포트라이트',
+        headline: '다정하지만 선이 분명한 과대,\n강시온과 함께하는 한율대학교',
+        summary: '한율대학교 공식 캠퍼스 포털과 경영학과 4학년 과대표 강시온의 프로필을 함께 담았습니다. 학사 안내와 캠퍼스 소식, 그리고 과대표의 다정한 면모와 은밀한 관찰 기록을 살펴보세요.'
+      },
+      {
+        bgClass: 'hero-bg-1',
+        tag: '경영학과 4학년 · 187cm · 외관 23세',
+        headline: '주변을 기억하는 세심한 손길,\n은근한 철벽과 차분한 시선',
+        summary: '이름과 작은 습관까지 기억해 두었다가 자연스럽게 챙겨 주는 인기 과대표 강시온. 친근하고 능청스러운 미소 뒤로 늘 보이지 않는 기준을 지키고 있습니다.'
+      },
+      {
+        bgClass: 'hero-bg-2',
+        tag: '인간계 잠입 첫날 · 관찰의 시작',
+        headline: '낯선 캠퍼스에서 마주한 첫날,\n인간 세상의 결을 살피다',
+        summary: '인간계가 천계의 보호를 계속 받을 가치가 있는지 가늠하기 위해 한율대학교에 발을 디딘 첫날. 다정한 인사말 뒤에 조용한 관찰자의 시선이 숨어 있습니다.'
+      }
+    ];
+
+    const NOTICES_DATA = [
+      {
+        id: 1,
+        category: 'business',
+        categoryLabel: '경영학과',
+        date: '2026. 12. 10',
+        title: '경영학과 4학년 과대표 강시온 학과 일정 및 사물함 안내',
+        summary: '전공 사물함 연장 신청 기한 및 학과 세미나 일정을 안내해 드립니다.',
+        body: '안녕하세요, 한율대학교 경영학과 4학년 과대표 강시온입니다.\n이번 주 전공 사물함 연장 신청 마감과 학과 주요 일정을 안내해 드립니다. 일교차가 큰 시기이니 감기 조심하시고, 학과 관련 문의는 언제든 편하게 남겨 주세요.',
+        secretNote: '✦ [비밀 기록] 학우들의 이름을 하나둘 기억하며 챙겨 주는 것도 인간계의 일상을 가까이서 살피는 방식 중 하나다.'
+      },
+      {
+        id: 2,
+        category: 'academic',
+        categoryLabel: '학사·장학',
+        date: '2026. 12. 08',
+        title: '2026학년도 2학기 보강주간 및 기말시험 시간표 공지',
+        summary: '12월 7일~11일 보강주간 운영과 기말고사 기간 열람실 개방 안내입니다.',
+        body: '2026학년도 2학기 보강주간이 진행 중입니다. 담당 교수님의 공지에 따라 보강 일시를 확인하시고, 기말시험 기간 중 중앙도서관 열람실 이용 수칙을 지켜 주시기 바랍니다.',
+        secretNote: '✦ [비밀 기록] 시험 기간이 다가올수록 캠퍼스 곳곳에서 조급함과 긴장이 교차한다.'
+      },
+      {
+        id: 3,
+        category: 'campus',
+        categoryLabel: '캠퍼스·옥상',
+        date: '2026. 12. 05',
+        title: '본관 옥상 출입 및 캠퍼스 안전 수칙 안내',
+        summary: '본관 상층부 출입 관리 및 동절기 캠퍼스 안전 유의사항을 안내합니다.',
+        body: '본관 옥상은 안전 관리를 위해 일부 시간 출입이 제한될 수 있습니다. 교내 이동 시 계단과 난간 주변 안전에 유의해 주시기 바랍니다.',
+        secretNote: '✦ [비밀 기록] 바람 소리가 잦아드는 시간, 본관 옥상은 시온이 잠시 숨을 고르는 조용한 자리다.'
+      },
+      {
+        id: 4,
+        category: 'business',
+        categoryLabel: '경영학과',
+        date: '2026. 12. 03',
+        title: '경영학 전공 멘토링 및 신입·재학생 교류 안내',
+        summary: '수강 계획과 전공 학습 방향을 함께 나누는 학과 멘토링 안내입니다.',
+        body: '경영학과 전공 과목 이수 순서와 팀 프로젝트 협업 요령을 공유하는 멘토링 안내입니다. 궁금한 점은 과대표 또는 학과 사무실을 통해 문의하실 수 있습니다.',
+        secretNote: '✦ [비밀 기록] 능청스러운 농담으로 분위기를 풀면서도 선을 넘지 않는 균형을 유지한다.'
+      },
+      {
+        id: 5,
+        category: 'academic',
+        categoryLabel: '학사·장학',
+        date: '2026. 12. 01',
+        title: '2027학년도 1학기 교내·교외 장학금 신청 사전 안내',
+        summary: '장학 신청 요건과 필수 서류 제출 일정을 미리 확인해 주세요.',
+        body: '다음 학기 장학금 신청을 희망하는 재학생은 포털 공지사항에서 성적 및 소득 요건을 확인하고 기한 내에 신청해 주시기 바랍니다.',
+        secretNote: '✦ [비밀 기록] 각자의 자리에서 최선을 다하는 학생들의 기록을 차분히 지켜본다.'
+      },
+      {
+        id: 6,
+        category: 'campus',
+        categoryLabel: '캠퍼스·옥상',
+        date: '2026. 11. 28',
+        title: '한율대학교 캠퍼스 산책로 및 휴게 공간 이용 안내',
+        summary: '본관·경영관·중앙도서관 인근 휴식 공간 이용 시간 안내입니다.',
+        body: '한율대학교 캠퍼스 내 휴게 공간은 재학생 누구나 쾌적하게 이용할 수 있도록 관리되고 있습니다. 쾌적한 환경 유지를 위해 협조 부탁드립니다.',
+        secretNote: '✦ [비밀 기록] 인간 세상의 사소한 풍경 속에서도 예상치 못한 따뜻함이 피어난다.'
+      }
+    ];
+
+    /* ==================== 상태 변수 ==================== */
+    let heroIndex = 0;
+    let activeCategory = 'all';
+    let secretMode = false;
+
+    /* ==================== 초기화 ==================== */
+    function initPortal() {
+      try {
+        renderHero();
+        filterNoticeList('all');
+        switchNoteTab('greeting');
+        applySecretModeUI();
+      } catch (err) {
+        console.error('포털 초기화 오류:', err);
+      }
+    }
+
+    /* ==================== 히어로 슬라이드 ==================== */
+    function renderHero() {
+      const slide = HERO_SLIDES[heroIndex] || HERO_SLIDES[0];
+      const banner = document.getElementById('hero-banner');
+      banner.className = `${slide.bgClass} transition-all duration-300`;
+      document.getElementById('hero-tag').textContent = slide.tag;
+      document.getElementById('hero-headline').innerHTML = slide.headline.replace(/\n/g, '<br />');
+      document.getElementById('hero-summary').textContent = slide.summary;
+
+      const dots = document.querySelectorAll('#hero-indicators button');
+      dots.forEach((dot, idx) => {
+        if (idx === heroIndex) {
+          dot.className = 'w-6 h-1.5 rounded-full bg-[#E5C17B] transition-all';
+        } else {
+          dot.className = 'w-2 h-1.5 rounded-full bg-white/35 transition-all';
+        }
+      });
+    }
+
+    function setHero(idx) {
+      heroIndex = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHero();
+    }
+
+    function nextHero() {
+      setHero(heroIndex + 1);
+    }
+
+    function prevHero() {
+      setHero(heroIndex - 1);
+    }
+
+    /* ==================== 내비게이션 & 섹션 필터 ==================== */
+    function navigateTo(groupKey, targetId) {
+      const allowed = ['all', 'profile', 'about', 'academics'];
+      const key = allowed.includes(groupKey) ? groupKey : 'all';
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const k = btn.getAttribute('data-nav-key');
+        btn.className = k === key
+          ? 'nav-pill px-3.5 py-2 rounded-xl bg-[#15325B] text-white transition'
+          : 'nav-pill px-3.5 py-2 rounded-xl text-[#2A3341] hover:bg-[#F4F6F9] transition';
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const k = btn.getAttribute('data-filter-key');
+        btn.className = k === key
+          ? 'filter-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#15325B] text-white transition shrink-0'
+          : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4F6F9] text-[#2A3341] hover:bg-[#E8EEF5] transition shrink-0';
+      });
+
+      document.querySelectorAll('section[data-section-group]').forEach(sec => {
+        const g = sec.getAttribute('data-section-group');
+        if (key === 'all' || g === key) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      const statusLabels = {
+        all: '현재: 한율대학교 & 강시온 프로필 전체 보기',
+        profile: '현재: 경영학과 4학년 과대표 강시온 프로필',
+        about: '현재: 한율대학교 소개 및 공지사항',
+        academics: '현재: 학사일정 및 캠퍼스 안내'
+      };
+      document.getElementById('view-status-text').textContent = statusLabels[key];
+
+      if (targetId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (targetId) {
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) {
+            const y = el.getBoundingClientRect().top + window.pageYOffset - 76;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }
+        }, 30);
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu-panel').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu-panel').classList.add('hidden');
+    }
+
+    /* ==================== 강시온 소개말 / 기록 스위처 ==================== */
+    function switchNoteTab(tabKey) {
+      const notes = {
+        greeting: {
+          text: '"안녕하세요, 한율대학교 경영학과 4학년 과대표 강시온입니다. 학교생활하면서 궁금한 점이나 어려운 일이 생기면 편하게 말 걸어요. 이름이나 특징은 꽤 잘 기억하는 편이거든요."',
+          caption: '· 캠퍼스 학우들에게 건네는 다정하고 능청스러운 과대표의 인사말'
+        },
+        journal: {
+          text: '"인간 세상의 탐욕과 갈등, 그리고 그 속에서 피어나는 사소한 온기를 살피는 첫날. 다정하게 웃으며 사람들의 말을 받아주지만, 마음속에는 늘 차분한 거리를 두고 있습니다."',
+          caption: '· 인간계 조사 임무 첫날, 캠퍼스를 바라보는 관찰자의 일지'
+        },
+        secret: {
+          text: '"847년을 살아온 상급 천사에게 한율대학교의 바람은 참 낯설고도 흥미롭네요. 철벽을 치던 마음 한구석에 예상치 못한 감정이 스며들기 시작할 때, 과연 어떤 선택을 하게 될까요?"',
+          caption: '· 비밀 기록 — 상급 천사 강시온의 내면과 열린 가능성'
+        }
+      };
+
+      const item = notes[tabKey] || notes.greeting;
+      document.querySelectorAll('.note-pill').forEach(btn => {
+        const k = btn.getAttribute('data-note-tab');
+        btn.className = k === tabKey
+          ? 'note-pill px-2.5 py-1 rounded-lg bg-[#15325B] text-white transition'
+          : 'note-pill px-2.5 py-1 rounded-lg text-[#5C6675] hover:text-[#15325B] transition';
+      });
+
+      document.getElementById('note-body-text').textContent = item.text;
+      document.getElementById('note-caption-text').textContent = item.caption;
+    }
+
+    /* ==================== 비밀 관찰 기록 토글 ==================== */
+    function toggleSecretRecords() {
+      secretMode = !secretMode;
+      applySecretModeUI();
+      filterNoticeList(activeCategory);
+    }
+
+    function applySecretModeUI() {
+      const topDot = document.getElementById('top-secret-dot');
+      const topLabel = document.getElementById('top-secret-label');
+      const headerText = document.getElementById('header-secret-text');
+      const cardBtnLabel = document.getElementById('card-secret-btn-label');
+      const secretSpec = document.getElementById('secret-spec-box');
+      const secretPanel = document.getElementById('secret-angel-panel');
+      const secretLines = document.querySelectorAll('.secret-note-line');
+
+      if (secretMode) {
+        topDot.className = 'w-1.5 h-1.5 rounded-full bg-[#E5C17B]';
+        topLabel.textContent = '비밀 관찰 기록 ON';
+        headerText.textContent = '비밀 기록 ON';
+        cardBtnLabel.textContent = '비밀 관찰 기록 닫기';
+        secretSpec.classList.remove('hidden');
+        secretPanel.classList.remove('hidden');
+        secretLines.forEach(el => el.classList.remove('hidden'));
+      } else {
+        topDot.className = 'w-1.5 h-1.5 rounded-full bg-white/40';
+        topLabel.textContent = '비밀 관찰 기록 OFF';
+        headerText.textContent = '비밀 기록 OFF';
+        cardBtnLabel.textContent = '비밀 관찰 기록 열기';
+        secretSpec.classList.add('hidden');
+        secretPanel.classList.add('hidden');
+        secretLines.forEach(el => el.classList.add('hidden'));
+      }
+    }
+
+    /* ==================== 공지사항 렌더링 & 상세 모달 ==================== */
+    function filterNoticeList(category) {
+      activeCategory = category;
+      document.querySelectorAll('.notice-filter-btn').forEach(btn => {
+        const c = btn.getAttribute('data-cat');
+        btn.className = c === category
+          ? 'notice-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#15325B] text-white transition shrink-0'
+          : 'notice-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-[#E2E7EE] text-[#4B5565] hover:bg-gray-50 transition shrink-0';
+      });
+
+      const items = category === 'all'
+        ? NOTICES_DATA
+        : NOTICES_DATA.filter(n => n.category === category);
+
+      const grid = document.getElementById('notices-grid');
+      grid.innerHTML = items.map(n => `
+        <article
+          onclick="openNoticeModal(${n.id})"
+          class="bg-white border border-[#E2E7EE] hover:border-[#15325B]/40 rounded-2xl p-5 flex flex-col justify-between gap-3 cursor-pointer transition shadow-2xs"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs mb-2">
+              <span class="font-extrabold px-2.5 py-0.5 rounded-md bg-[#F4F6F9] text-[#15325B]">${n.categoryLabel}</span>
+              <span class="text-[#7A8699]">${n.date}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-[#161B22] leading-snug mb-1.5">${n.title}</h3>
+            <p class="text-xs text-[#5C6675] leading-relaxed line-clamp-2">${n.summary}</p>
+            ${secretMode ? `<p class="mt-2.5 pt-2 border-t border-dashed border-[#E5C17B] text-[11.5px] font-bold text-[#7D5B18]">${n.secretNote}</p>` : ''}
+          </div>
+          <div class="text-xs font-bold text-[#15325B] pt-1">자세히 보기 &gt;</div>
+        </article>
+      `).join('');
+    }
+
+    function openNoticeModal(id) {
+      const n = NOTICES_DATA.find(item => item.id === id);
+      if (!n) return;
+
+      document.getElementById('detail-notice-cat').textContent = n.categoryLabel;
+      document.getElementById('detail-notice-title').textContent = n.title;
+      document.getElementById('detail-notice-date').textContent = `작성일: ${n.date}`;
+      document.getElementById('detail-notice-body').textContent = n.body;
+
+      const secretBox = document.getElementById('detail-notice-secret');
+      if (secretMode && n.secretNote) {
+        secretBox.textContent = n.secretNote;
+        secretBox.classList.remove('hidden');
+      } else {
+        secretBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-notice-detail').classList.remove('hidden');
+    }
+
+    function closeNoticeModal() {
+      document.getElementById('modal-notice-detail').classList.add('hidden');
+    }
+
+    /* ==================== 검색 모달 ==================== */
+    function openSearchModal() {
+      document.getElementById('modal-search').classList.remove('hidden');
+      setTimeout(() => {
+        const input = document.getElementById('site-search-input');
+        if (input) input.focus();
+      }, 30);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('modal-search').classList.add('hidden');
+    }
+
+    function performSiteSearch(query) {
+      const q = query.trim().toLowerCase();
+      const box = document.getElementById('site-search-results');
+
+      if (!q) {
+        box.innerHTML = '<p class="text-[#7A8699] text-center py-6">검색어를 입력해 한율대학교 공지 및 프로필 정보를 찾아보세요.</p>';
+        return;
+      }
+
+      const matches = [];
+
+      if ('강시온'.includes(q) || '경영학과'.includes(q) || '과대표'.includes(q) || '천사'.includes(q) || '187'.includes(q)) {
+        matches.push({
+          tag: '과대표 프로필',
+          title: '강시온 · 한율대학교 경영학과 4학년 과대표',
+          desc: '187cm, 외관 23세. 다정하고 능청스럽지만 철벽과 관찰자적 시선을 지닌 프로필.',
+          action: () => { closeSearchModal(); navigateTo('profile', 'section-sion-profile'); }
+        });
+      }
+
+      NOTICES_DATA.forEach(n => {
+        if (n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q) || n.categoryLabel.toLowerCase().includes(q)) {
+          matches.push({
+            tag: n.categoryLabel,
+            title: n.title,
+            desc: n.summary,
+            action: () => { closeSearchModal(); openNoticeModal(n.id); }
+          });
+        }
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<p class="text-[#7A8699] text-center py-6">'${query}'에 대한 검색 결과가 없습니다.</p>`;
+        return;
+      }
+
+      box.innerHTML = matches.map((m, i) => `
+        <div data-search-idx="${i}" class="py-3 cursor-pointer hover:bg-[#F8FAFC] px-2 rounded-lg transition">
+          <span class="text-[11px] font-bold text-[#7D5B18]">${m.tag}</span>
+          <p class="text-xs sm:text-sm font-bold text-[#15325B] mt-0.5">${m.title}</p>
+          <p class="text-xs text-[#5C6675] mt-0.5">${m.desc}</p>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-search-idx]').forEach(el => {
+        const idx = Number(el.getAttribute('data-search-idx'));
+        el.addEventListener('click', matches[idx].action);
+      });
+    }
+
+    /* ==================== 문의·메시지 모달 ==================== */
+    function openInquiryModal(headingText) {
+      if (headingText) {
+        document.getElementById('inquiry-modal-heading').textContent = headingText;
+      }
+      document.getElementById('inquiry-error-text').classList.add('hidden');
+      document.getElementById('inquiry-reply-preview').classList.add('hidden');
+      document.getElementById('modal-inquiry').classList.remove('hidden');
+    }
+
+    function closeInquiryModal() {
+      document.getElementById('modal-inquiry').classList.add('hidden');
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const content = document.getElementById('inquiry-content-input').value.trim();
+      const sender = document.getElementById('inquiry-name-input').value.trim() || '한율대 학우';
+      const type = document.getElementById('inquiry-type-select').value;
+      const errEl = document.getElementById('inquiry-error-text');
+      const replyEl = document.getElementById('inquiry-reply-preview');
+
+      if (!content) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      replyEl.classList.remove('hidden');
+
+      const replyBase = `"${sender} 님, 남겨주신 메시지 잘 읽었어요. 바쁜 와중에도 이렇게 말을 건네줘서 고맙습니다. 언제든 편하게 얘기해요." — 경영학과 4학년 과대표 강시온`;
+
+      replyEl.innerHTML = secretMode
+        ? `<strong>[${type} · 접수 완료]</strong><br />${replyBase}<br /><span class="text-[#7D5B18] font-bold block mt-1.5">✦ [비밀 기록] 다정한 미소 뒤에서 시온이 ${sender} 님의 말을 조용히 되새깁니다.</span>`
+        : `<strong>[${type} · 접수 완료]</strong><br />${replyBase}`;
+
+      document.getElementById('inquiry-content-input').value = '';
+    }
+
+    /* ESC 키로 모달 닫기 */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeNoticeModal();
+        closeSearchModal();
+        closeInquiryModal();
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', initPortal);
+  </script>
+</body>
+</html>
